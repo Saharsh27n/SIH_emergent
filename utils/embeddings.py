@@ -1,11 +1,23 @@
-from sentence_transformers import SentenceTransformer
 import fitz  # PyMuPDF
 import numpy as np
 from typing import List
 import os
 
 # Initialize the model globally to avoid reloading
-model = SentenceTransformer("all-MiniLM-L6-v2")
+try:
+    from sentence_transformers import SentenceTransformer
+    model = None  # Will be initialized on first use
+except ImportError as e:
+    print(f"Warning: SentenceTransformer import failed: {e}")
+    model = None
+
+def _get_model():
+    """Lazy initialization of the SentenceTransformer model"""
+    global model
+    if model is None:
+        from sentence_transformers import SentenceTransformer
+        model = SentenceTransformer("all-MiniLM-L6-v2")
+    return model
 
 def extract_text_from_pdf(file_bytes: bytes) -> str:
     """Extract text from PDF bytes"""
