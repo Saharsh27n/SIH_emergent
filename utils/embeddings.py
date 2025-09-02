@@ -37,6 +37,7 @@ def generate_embedding(text: str) -> List[float]:
         raise ValueError("Text cannot be empty")
     
     try:
+        model = _get_model()
         embedding = model.encode([text])[0].tolist()
         return embedding
     except Exception as e:
