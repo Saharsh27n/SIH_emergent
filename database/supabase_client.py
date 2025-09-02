@@ -1,6 +1,10 @@
 from supabase import create_client, Client
 import os
 from typing import Optional
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 # Initialize Supabase client
 supabase_url: str = os.getenv("SUPABASE_URL", "")
